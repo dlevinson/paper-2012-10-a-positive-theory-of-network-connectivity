@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANGIE JS</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>ANGIE</h1>
+    <p>Accessibility-driven network growth model (browser port)</p>
+  </header>
+
+  <main class="layout">
+    <aside class="panel controls">
+      <section class="toolbar">
+        <button id="setup-btn">Setup</button>
+        <button id="start-btn">Start</button>
+        <button id="pause-btn">Pause</button>
+      </section>
+      <section class="step-strip">
+        <button id="step-node-back-btn" type="button" aria-label="Step node backward">&#8592; Node</button>
+        <button id="step-node-forward-btn" type="button" aria-label="Step node forward">Node &#8594;</button>
+        <button id="step-round-back-btn" type="button" aria-label="Step round backward">&#8592; Round</button>
+        <button id="step-round-forward-btn" type="button" aria-label="Step round forward">Round &#8594;</button>
+        <p class="muted">Keyboard: left/right = node back/forward, shift+left/right = round back/forward</p>
+      </section>
+
+      <section class="group">
+        <h2>Scenario</h2>
+        <label for="scenario">Model</label>
+        <select id="scenario">
+          <option>Single-center grid-like city</option>
+          <option>Two-center grid-like city</option>
+          <option>Four-center grid-like city</option>
+          <option>Nine-center grid-like city</option>
+          <option>Minneapolis skyways</option>
+        </select>
+      </section>
+
+      <section class="group">
+        <h2>Run Settings</h2>
+        <div class="grid two-col">
+          <div class="control">
+            <label for="rounds">Rounds <span id="rounds-value"></span></label>
+            <input id="rounds" type="range" min="1" max="50" step="1" value="16">
+          </div>
+          <div class="control">
+            <label for="steps-per-frame">Steps / frame <span id="steps-per-frame-value"></span></label>
+            <input id="steps-per-frame" type="range" min="1" max="20" step="1" value="1">
+          </div>
+          <div class="control">
+            <label for="seed">Random seed (optional)</label>
+            <input id="seed" type="number" inputmode="numeric" placeholder="blank = random">
+          </div>
+          <div class="control">
+            <label for="delta">Delta <span id="delta-value"></span></label>
+            <input id="delta" type="range" min="0" max="3" step="0.01" value="0.68">
+          </div>
+        </div>
+      </section>
+
+      <section class="group" id="grid-group">
+        <h2>Grid City</h2>
+        <div class="grid two-col">
+          <div class="control">
+            <label for="grid-size">Grid-size <span id="grid-size-value"></span></label>
+            <input id="grid-size" type="range" min="3" max="25" step="2" value="5">
+          </div>
+          <div class="control">
+            <label for="scale">Scale <span id="scale-value"></span></label>
+            <input id="scale" type="range" min="1" max="5" step="0.5" value="4">
+          </div>
+          <div class="control">
+            <label for="newedgecost">New edge cost <span id="newedgecost-value"></span></label>
+            <input id="newedgecost" type="range" min="0" max="2000" step="1" value="463">
+          </div>
+          <div class="control">
+            <label for="w-center">w_center <span id="w-center-value"></span></label>
+            <input id="w-center" type="range" min="0" max="5000" step="1" value="2835">
+          </div>
+          <div class="control">
+            <label for="w">w <span id="w-value"></span></label>
+            <input id="w" type="range" min="0" max="5000" step="1" value="700">
+          </div>
+        </div>
+      </section>
+
+      <section class="group" id="skyway-group">
+        <h2>Minneapolis Skyway</h2>
+        <div class="grid two-col">
+          <div class="control">
+            <label for="unitedgecost">Unit edge cost <span id="unitedgecost-value"></span></label>
+            <input id="unitedgecost" type="range" min="10" max="500" step="10" value="320">
+          </div>
+          <div class="control">
+            <label for="unitbenefit">Unit benefit <span id="unitbenefit-value"></span></label>
+            <input id="unitbenefit" type="range" min="1" max="10" step="0.05" value="1.40">
+          </div>
+        </div>
+        <div class="action-row">
+          <button id="apply-journal-defaults-btn" type="button">Apply Journal Defaults</button>
+          <button id="load-minneapolis-article-btn" type="button">Load Minneapolis Article Baseline</button>
+          <button id="load-minneapolis-skyway-btn" type="button">Load Minneapolis Existing Skyway (Seeded)</button>
+          <button id="load-minneapolis-complete-btn" type="button">Load Minneapolis Complete (Seeded)</button>
+        </div>
+        <p class="muted">Article baseline: starts from no simulated links, uses complete downtown candidates, and compares against actual skyways.</p>
+      </section>
+
+      <section class="group">
+        <h2>Samples and Legacy References</h2>
+        <ul class="links">
+          <li><a href="./angie-samples.zip" target="_blank" rel="noreferrer">Download ANGIE sample files</a></li>
+          <li><a href="./documentation.html" target="_blank" rel="noreferrer">Student documentation</a></li>
+        </ul>
+      </section>
+
+      <section class="group">
+        <h2>GMNS Interchange</h2>
+        <div class="grid two-col">
+          <div class="control">
+            <label for="gmns-base-name">Base filename</label>
+            <input id="gmns-base-name" type="text" value="angie-network">
+          </div>
+          <div class="control">
+            <label for="gmns-node-file">GMNS node.csv</label>
+            <input id="gmns-node-file" type="file" accept=".csv">
+          </div>
+          <div class="control">
+            <label for="gmns-link-file">GMNS link.csv</label>
+            <input id="gmns-link-file" type="file" accept=".csv">
+          </div>
+          <label class="switch-line">
+            <input id="gmns-ignore-links" type="checkbox" checked>
+            Node-only load (recommended for growth): ignore existing links in GMNS
+          </label>
+          <div class="action-row">
+            <button id="load-gmns-btn" type="button">Load GMNS</button>
+            <button id="export-gmns-node-btn" type="button">Export Node GMNS</button>
+            <button id="export-gmns-link-btn" type="button">Export Link GMNS</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="panel simulation">
+      <div class="status-row">
+        <div id="status-text">Status: not initialized</div>
+        <div id="round-text">Round: 0 / 0</div>
+      </div>
+      <div id="decision-text" class="decision-row">Decision: 0 / 0</div>
+
+      <canvas id="world-canvas" width="900" height="660" aria-label="ANGIE world"></canvas>
+
+      <div class="monitor-grid">
+        <article><h3>Connected Nodes</h3><p id="m-connected">0</p></article>
+        <article><h3>Links</h3><p id="m-links">0</p></article>
+        <article><h3>Meshedness</h3><p id="m-meshed">0</p></article>
+        <article><h3>Avg Degree</h3><p id="m-degree">0</p></article>
+        <article><h3>Skyway Match</h3><p id="m-match">0%</p></article>
+        <article><h3>Skyway Coverage</h3><p id="m-coverage">0%</p></article>
+      </div>
+
+      <div class="chart-grid">
+        <canvas id="trend-canvas" width="900" height="220" aria-label="Trends"></canvas>
+        <canvas id="hist-canvas" width="900" height="200" aria-label="Degree histogram"></canvas>
+      </div>
+
+      <p id="note-text" class="note"></p>
+    </section>
+  </main>
+
+  <script src="./minneapolis-gmns-data.js" defer></script>
+  <script src="./main.js" defer></script>
+</body>
+</html>

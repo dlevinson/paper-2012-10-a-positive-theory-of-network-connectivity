@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANGIE student documentation</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; color: #17231f; background: #f7f9f6; }
+    body { margin: 0; }
+    main { max-width: 920px; margin: 0 auto; padding: 32px 20px 48px; }
+    header { border-bottom: 3px solid #d7e1d2; margin-bottom: 24px; padding-bottom: 16px; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    h2 { font-size: 1.25rem; margin-top: 28px; }
+    p { max-width: 76ch; }
+    li { margin: 0.35rem 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+    .button { display: inline-block; padding: 0.7rem 1rem; background: #174f3f; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 700; }
+    .button.secondary { background: #b74f17; }
+    .note { background: #fff; border-left: 4px solid #b74f17; padding: 0.9rem 1rem; }
+    code { background: #edf1eb; padding: 0.12rem 0.25rem; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ANGIE: Agent-based Network Growth model with Incremental Evolution</h1>
+      <p>ANGIE simulates incremental road or walkway network growth in grid-city examples and the Minneapolis skyway case.</p>
+      <p class="actions"><a class="button" href="./index.html">Run app</a>
+        <a class="button secondary" href="./angie-samples.zip">Download sample files</a></p>
+    </header>
+    <section>
+      <h2>Quick Start</h2>
+      <ol>
+        <li>Choose a model scenario, such as a grid city or Minneapolis skyway workflow.</li>
+        <li>Optional: enter a Random seed for a reproducible run.</li>
+        <li>Click Setup to initialize the network.</li>
+        <li>Click Start for continuous growth, or use Node/Round step controls for slower inspection.</li>
+        <li>Use Export Node GMNS and Export Link GMNS to save the resulting network.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Example Uses</h2>
+      <ul>
+        <li>Grid growth: compare one-center and four-center grid settings while keeping the same random seed.</li>
+        <li>Minneapolis baseline: click Apply Journal Defaults, then Load Minneapolis Article Baseline and run the model.</li>
+        <li>Seeded network: load the Minneapolis skyway GMNS files from the samples zip and compare coverage.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Things To Notice</h2>
+      <ul>
+        <li>Node-only GMNS load is best for growth-from-demand experiments.</li>
+        <li>Node plus link GMNS load is useful when continuing from an existing network.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>References</h2>
+      <ul>
+        <li>Levinson, D., and Huang, A. (2012). A positive theory of network connectivity. Environment and Planning B: Planning and Design, 39(2), 308-325. <a href="https://doi.org/10.1068/b37094">https://doi.org/10.1068/b37094</a></li>
+        <li>Huang, A., and Levinson, D. M. (2013). The structure and evolution of a skyway network. The European Physical Journal Special Topics, 215(1), 123-134. <a href="https://doi.org/10.1140/epjst/e2013-01719-1">https://doi.org/10.1140/epjst/e2013-01719-1</a></li>
+        <li>Liao, C.-F., Liu, H. X., and Levinson, D. M. (2009). Simulating Transportation for Realistic Engineering Education and Training: Engaging Undergraduate Students in Transportation Studies. Transportation Research Record, 2109, 12-21. <a href="https://doi.org/10.3141/2109-02">https://doi.org/10.3141/2109-02</a></li>
+        <li>Original STREET project: Simulating Transportation for Realistic Engineering Education and Training, University of Minnesota legacy project site. <a href="http://street.umn.edu">http://street.umn.edu</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
