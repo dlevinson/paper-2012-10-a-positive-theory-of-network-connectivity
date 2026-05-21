@@ -1,6 +1,6 @@
 # Package Status: A Positive Theory Of Network Connectivity
 
-Generated: 2026-05-21 20:57:23 AEST
+Generated: 2026-05-22 06:51:10 AEST
 
 ## Audit State
 
@@ -15,9 +15,9 @@ Generated: 2026-05-21 20:57:23 AEST
 
 ## Package Checks
 
-- Files in manifest: 27
+- Files in manifest: 28
 - Paper reference files: 2
-- Code candidates: 16
+- Code candidates: 17
 - Data candidates: 0
 - Archive candidates: 0
 - Review-only files: 0
