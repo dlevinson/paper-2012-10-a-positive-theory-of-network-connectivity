@@ -1,5 +1,9 @@
 # A Positive Theory Of Network Connectivity
 
+## Contribution
+
+This paper supplies microfoundations for the emergence of tree-like and web-like road networks from self-interested landowner decisions. Its simulation shows how accessibility-driven road building can first create branching networks around a center and then increase connectivity as the value of reaching additional parcels grows.
+
 ## Bibliographic Information
 
 - Row ID: `paper-2012-10`
