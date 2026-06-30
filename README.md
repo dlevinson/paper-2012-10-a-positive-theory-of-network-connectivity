@@ -1,5 +1,12 @@
 # A Positive Theory Of Network Connectivity
 
+## License
+
+Author-created code and scripts are licensed under MIT. Repository-created
+documentation and derived data are licensed under CC BY 4.0. The paper PDF
+under `paper/` and any third-party or legacy source materials retain their
+original terms.
+
 ## Contribution
 
 This paper supplies microfoundations for the emergence of tree-like and web-like road networks from self-interested landowner decisions. Its simulation shows how accessibility-driven road building can first create branching networks around a center and then increase connectivity as the value of reaching additional parcels grows.
